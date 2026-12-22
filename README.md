@@ -1,18 +1,19 @@
-# Controler Digital pentru Lift (SystemVerilog / FPGA)
+# Digital Elevator Controller (SystemVerilog / FPGA)
 
-Sistem digital secvențial ierarhic proiectat și verificat în SystemVerilog pentru platforme FPGA, care implementează logica de control a unui lift cu automat cu stări finite (FSM), numărător de etaje, temporizator pentru deschiderea/închiderea ușilor și indicare one-hot a etajului curent.
+Hierarchical sequential digital system designed and verified in SystemVerilog for FPGA platforms, implementing the control logic of an elevator with a finite state machine (FSM), floor counter, timer for opening/closing doors, and one-hot indication of the current floor.
 
-## Ierarhia Modulelor
+## Module Hierarchy
 
-- top.sv — Modulul principal care interconectează divizorul de frecvență, automatul FSM, numărătoarele și decodificatorul de ieșire.
-- fsm.sv — Automatul cu stări finite (FSM) care gestionează deplasarea liftului (urcare, coborâre, staționare) și comanda ușilor.
-- freq_div.sv — Divizor de frecvență care generează semnalul de tact pentru tranzițiile de stare și temporizări.
-- floor_counter.sv — Numărător bidirecțional care urmărește etajul curent al liftului.
-- door_counter.sv — Numărător de temporizare care controlează durata menținerii ușilor deschise.
-- decodor1hot.sv — Decodificator one-hot care activează semnalizarea corespunzătoare etajului curent.
-- testbench.sv — Modul de simulare din Simulation Sources (sim_1) pentru verificarea comenzilor de apelare, a mișcării între etaje și a ciclului ușilor.
+- top.sv — Main module that interconnects the frequency divider, FSM, counters, and output decoder.
+- fsm.sv — Finite state machine (FSM) that manages elevator movement (going up, going down, idle) and door control.
+- freq_div.sv — Frequency divider that generates the clock signal for state transitions and timers.
+- floor_counter.sv — Bidirectional counter that tracks the current floor of the elevator.
+- door_counter.sv — Timing counter that controls how long the doors remain open.
+- decodor1hot.sv — One-hot decoder that activates the indicator corresponding to the current floor.
+- testbench.sv — Simulation module from Simulation Sources (sim_1) for verifying call commands, movement between floors, and the door cycle.
 
-## Tehnologii Utilizate
+## Technologies Used
 
-- Limbaj HDL: SystemVerilog (Design RTL și Verificare)
-- Mediu de dezvoltare și simulare: Xilinx Vivado (XSim)
+- HDL Language: SystemVerilog (RTL Design and Verification)
+- Development and Simulation Environment: Xilinx Vivado (XSim)
+
